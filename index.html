@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">لوريم | اكسسوارات • برفيومات • سكين كير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&family=Poppins:wght@400;500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #fdf2f6;
+    --card: #fffbfc;
+    --blush: #f6c9dc;
+    --rose: #c2185b;
+    --rose-deep: #8e1145;
+    --plum: #3a2331;
+    --gold: #cfa15e;
+    --line: #f0d7e2;
+    --shadow: 0 10px 30px -12px rgba(194,24,91,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--plum);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+    transition: font-family .2s;
+  }
+  html.lang-en body{ font-family:'Poppins', sans-serif; }
+  h1,h2,h3,.display{ font-family:'Lalezar', 'Cairo', sans-serif; font-weight:400; letter-spacing:.5px;}
+  html.lang-en h1, html.lang-en h2, html.lang-en h3, html.lang-en .display{
+    font-family:'Marcellus', serif; letter-spacing:.3px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--blush); color:var(--rose-deep);}
+  [data-i18n], [data-i18n-ph]{ }
+
+  /* ---- announcement bar ---- */
+  .announce{
+    background:linear-gradient(90deg, var(--rose-deep), var(--rose));
+    color:#fff; text-align:center; font-size:.85rem; padding:9px 12px;
+    letter-spacing:.3px;
+  }
+
+  /* ---- nav ---- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(253,242,246,0.9); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{font-family:'Lalezar'; font-size:2rem; color:var(--rose-deep); display:flex; align-items:center; gap:8px;}
+  html.lang-en .logo{font-family:'Marcellus', serif; letter-spacing:1px;}
+  .logo span{color:var(--gold); font-size:1.2rem;}
+  .nav-links{display:flex; gap:34px; font-weight:500; font-size:.98rem;}
+  .nav-links a{position:relative; padding:4px 0; transition:color .25s;}
+  .nav-links a::after{content:'';position:absolute; right:0; bottom:-4px; width:0; height:2px; background:var(--rose); transition:width .3s;}
+  html.lang-en .nav-links a::after{right:auto; left:0;}
+  .nav-links a:hover{color:var(--rose);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:14px;}
+  .icon-btn{
+    width:42px; height:42px; border-radius:50%; background:#fff; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; position:relative; font-size:1.1rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .icon-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .lang-btn{
+    width:auto; padding:0 16px; font-size:.85rem; font-weight:800; letter-spacing:.5px; font-family:'Poppins', sans-serif;
+    color:var(--rose-deep); gap:4px;
+  }
+  .cart-count{
+    position:absolute; top:-6px; left:-6px; background:var(--rose); color:#fff;
+    font-size:.68rem; width:19px; height:19px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-weight:700;
+  }
+  html.lang-en .cart-count{ left:auto; right:-6px; }
+  .burger{display:none; font-size:1.4rem;}
+
+  /* ---- hero ---- */
+  .hero{
+    position:relative; padding:80px 24px 60px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+    max-width:1180px; margin:0 auto; overflow:hidden;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--blush);
+    color:var(--rose-deep); font-size:.8rem; padding:7px 16px; border-radius:99px; margin-bottom:22px; font-weight:600;
+  }
+  .hero h1{font-size:clamp(2.6rem, 5vw, 4.4rem); line-height:1.15; color:var(--rose-deep);}
+  .hero h1 em{font-style:normal; color:var(--gold);}
+  .hero p{max-width:480px; margin:22px 0 32px; color:#6b4c5b; font-size:1.08rem;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    padding:15px 30px; border-radius:99px; font-weight:700; font-size:.98rem; display:inline-flex; align-items:center; gap:8px;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{background:var(--rose-deep); color:#fff; box-shadow:var(--shadow);}
+  .btn-primary:hover{transform:translateY(-3px); background:var(--rose);}
+  .btn-outline{background:transparent; border:1.5px solid var(--rose-deep); color:var(--rose-deep);}
+  .btn-outline:hover{background:var(--rose-deep); color:#fff;}
+  .hero-stats{display:flex; gap:34px; margin-top:44px;}
+  .hero-stats div strong{display:block; font-family:'Lalezar'; font-size:1.6rem; color:var(--rose-deep);}
+  html.lang-en .hero-stats div strong{font-family:'Marcellus', serif;}
+  .hero-stats div span{font-size:.82rem; color:#8a6a78;}
+
+  /* signature visual: wax-seal bottle */
+  .hero-visual{position:relative; height:440px; display:flex; align-items:center; justify-content:center;}
+  .seal-ring{
+    position:absolute; width:380px; height:380px; border-radius:50%;
+    background: conic-gradient(from 0deg, var(--gold), var(--blush), var(--rose), var(--gold));
+    opacity:.35; animation: spin 22s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .bottle{
+    position:relative; width:150px; height:280px; z-index:2;
+    background: linear-gradient(160deg, #fff 0%, var(--blush) 60%, var(--rose) 130%);
+    border-radius:20px 20px 60px 60px; box-shadow: var(--shadow);
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .bottle::before{
+    content:''; width:46px; height:36px; background:var(--gold); border-radius:6px 6px 0 0; margin-top:-32px;
+  }
+  .bottle::after{
+    content:''; width:60px; height:14px; background:var(--rose-deep); border-radius:4px; margin-top:-10px;
+  }
+  .bottle-label{
+    margin-top:auto; margin-bottom:30px; font-family:'Lalezar'; color:var(--rose-deep); font-size:1.05rem;
+    background:rgba(255,255,255,.75); padding:6px 16px; border-radius:8px;
+  }
+  html.lang-en .bottle-label{font-family:'Marcellus', serif; letter-spacing:1px;}
+  .float-chip{
+    position:absolute; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px;
+    font-size:.8rem; font-weight:700; box-shadow:var(--shadow); z-index:3; display:flex; align-items:center; gap:6px;
+  }
+  .chip1{top:10px; right:0px;}
+  html.lang-en .chip1{right:auto; left:0px;}
+  .chip2{bottom:30px; left:-10px;}
+  html.lang-en .chip2{left:auto; right:-10px;}
+
+  /* ---- section heading ---- */
+  .section{padding:70px 24px;}
+  .section-head{text-align:center; max-width:600px; margin:0 auto 46px;}
+  .section-head .eyebrow{color:var(--gold); font-weight:700; letter-spacing:2px; font-size:.8rem; text-transform:uppercase;}
+  .section-head h2{font-size:2.4rem; color:var(--rose-deep); margin-top:10px;}
+  .section-head p{color:#7c5c6a; margin-top:12px;}
+
+  /* ---- categories ---- */
+  .cats{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; max-width:1180px; margin:0 auto;}
+  .cat-card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px; padding:36px 26px; text-align:center;
+    transition:transform .3s, box-shadow .3s; position:relative; overflow:hidden;
+  }
+  .cat-card:hover{transform:translateY(-8px); box-shadow:var(--shadow);}
+  .cat-ring{
+    width:88px; height:88px; margin:0 auto 18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:2.1rem;
+    background:conic-gradient(var(--gold), var(--blush), var(--rose), var(--gold));
+    padding:4px;
+  }
+  .cat-ring i{
+    width:100%; height:100%; border-radius:50%; background:var(--card);
+    display:flex; align-items:center; justify-content:center; font-style:normal;
+  }
+  .cat-card h3{font-size:1.4rem; color:var(--rose-deep); margin-bottom:6px;}
+  .cat-card p{color:#8a6a78; font-size:.92rem; margin-bottom:16px;}
+  .cat-link{color:var(--rose); font-weight:700; font-size:.9rem;}
+
+  /* ---- filter tabs ---- */
+  .filters{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:40px;}
+  .filter-btn{
+    padding:10px 22px; border-radius:99px; border:1.5px solid var(--line); background:#fff; font-weight:600; font-size:.9rem;
+    color:#7c5c6a; transition:all .25s;
+  }
+  .filter-btn.active, .filter-btn:hover{background:var(--rose-deep); border-color:var(--rose-deep); color:#fff;}
+
+  /* ---- products ---- */
+  .products{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; max-width:1180px; margin:0 auto;}
+  .p-card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .p-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .p-image{
+    height:220px; display:flex; align-items:center; justify-content:center; font-size:3.4rem; position:relative;
+    background:linear-gradient(135deg, var(--blush), var(--bg));
+  }
+  .p-badge{
+    position:absolute; top:14px; right:14px; background:var(--rose-deep); color:#fff; font-size:.7rem; font-weight:700;
+    padding:5px 12px; border-radius:99px;
+  }
+  html.lang-en .p-badge{right:auto; left:14px;}
+  .p-body{padding:20px;}
+  .p-cat{font-size:.75rem; color:var(--gold); font-weight:700; letter-spacing:1px; text-transform:uppercase;}
+  .p-name{font-size:1.15rem; font-weight:700; margin:6px 0 8px; color:var(--plum);}
+  .p-desc{font-size:.86rem; color:#8a6a78; margin-bottom:14px; min-height:38px;}
+  .p-foot{display:flex; align-items:center; justify-content:space-between;}
+  .p-price{font-family:'Lalezar'; font-size:1.3rem; color:var(--rose-deep);}
+  html.lang-en .p-price{font-family:'Poppins'; font-weight:700;}
+  .p-price small{font-size:.75rem; color:#b98; text-decoration:line-through; margin-inline-start:6px; font-family:'Tajawal';}
+  .add-btn{
+    background:var(--rose-deep); color:#fff; width:42px; height:42px; border-radius:50%; font-size:1.2rem;
+    display:flex; align-items:center; justify-content:center; transition:background .2s, transform .2s;
+  }
+  .add-btn:hover{background:var(--rose); transform:scale(1.08);}
+
+  /* ---- promo strip ---- */
+  .promo{
+    background:linear-gradient(120deg, var(--rose-deep), var(--rose) 60%, var(--gold));
+    color:#fff; text-align:center; padding:60px 24px; margin:20px 0;
+  }
+  .promo h2{font-size:2rem; margin-bottom:10px;}
+  .promo p{opacity:.9; margin-bottom:24px;}
+  .promo .btn-outline{border-color:#fff; color:#fff;}
+  .promo .btn-outline:hover{background:#fff; color:var(--rose-deep);}
+
+  /* ---- testimonials ---- */
+  .testis{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1180px; margin:0 auto;}
+  .t-card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px;}
+  .t-stars{color:var(--gold); margin-bottom:12px; letter-spacing:2px;}
+  .t-text{color:#6b4c5b; font-size:.92rem; margin-bottom:16px;}
+  .t-user{display:flex; align-items:center; gap:10px; font-weight:700; font-size:.9rem; color:var(--rose-deep);}
+  .t-avatar{width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--blush),var(--gold)); display:flex; align-items:center; justify-content:center; font-family:'Lalezar'; color:#fff;}
+
+  /* ---- newsletter ---- */
+  .newsletter{
+    max-width:720px; margin:0 auto; text-align:center; background:var(--card); border:1px solid var(--line);
+    border-radius:26px; padding:50px 30px;
+  }
+  .newsletter h2{color:var(--rose-deep); font-size:2rem; margin-bottom:10px;}
+  .newsletter p{color:#8a6a78; margin-bottom:26px;}
+  .n-form{display:flex; gap:10px; max-width:440px; margin:0 auto;}
+  .n-form input{
+    flex:1; padding:14px 18px; border-radius:99px; border:1.5px solid var(--line); font-family:inherit; font-size:.9rem;
+  }
+  .n-form input:focus{outline:none; border-color:var(--rose);}
+
+  /* ---- footer ---- */
+  footer{background:var(--plum); color:#f2dbe6; padding:60px 24px 24px; margin-top:40px;}
+  .f-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:36px; max-width:1180px; margin:0 auto 40px;}
+  .f-logo{font-family:'Lalezar'; font-size:1.8rem; color:#fff; margin-bottom:12px;}
+  html.lang-en .f-logo{font-family:'Marcellus', serif; letter-spacing:1px;}
+  .f-grid p{font-size:.86rem; color:#cba6b8; line-height:1.8;}
+  .f-grid h4{font-size:1rem; margin-bottom:16px; color:#fff;}
+  .f-grid li{margin-bottom:10px; font-size:.86rem; color:#cba6b8;}
+  .f-grid li a:hover{color:var(--gold);}
+  .f-social{display:flex; gap:10px; margin-top:16px;}
+  .f-social a{width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center;}
+  .f-social a:hover{background:var(--rose);}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:22px; text-align:center; font-size:.8rem; color:#a9899a; max-width:1180px; margin:0 auto;}
+
+  /* ---- cart drawer ---- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(58,35,49,.45); backdrop-filter:blur(2px); z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .overlay.show{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:400px; max-width:90vw; background:#fff; z-index:95;
+    transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.9,.3,1), right .01s, left .01s; display:flex; flex-direction:column;
+    box-shadow:-10px 0 30px rgba(0,0,0,.15);
+  }
+  .drawer.show{transform:translateX(0);}
+  html.lang-en .drawer{ right:auto; left:0; transform:translateX(-100%); box-shadow:10px 0 30px rgba(0,0,0,.15); }
+  html.lang-en .drawer.show{transform:translateX(0);}
+  .drawer-head{display:flex; justify-content:space-between; align-items:center; padding:22px; border-bottom:1px solid var(--line);}
+  .drawer-head h3{color:var(--rose-deep); font-size:1.3rem;}
+  .close-btn{font-size:1.4rem; color:#8a6a78;}
+  .drawer-body{flex:1; overflow-y:auto; padding:16px 22px;}
+  .cart-item{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); align-items:center;}
+  .ci-img{width:60px; height:60px; border-radius:12px; background:var(--blush); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;}
+  .ci-info{flex:1;}
+  .ci-name{font-weight:700; font-size:.92rem;}
+  .ci-price{color:var(--rose-deep); font-size:.85rem; font-family:'Lalezar';}
+  .ci-qty{display:flex; align-items:center; gap:8px;}
+  .qty-btn{width:24px; height:24px; border-radius:50%; background:var(--bg); border:1px solid var(--line); font-size:.9rem; display:flex; align-items:center; justify-content:center;}
+  .empty-cart{text-align:center; color:#8a6a78; padding:60px 20px; font-size:.9rem;}
+  .drawer-foot{padding:22px; border-top:1px solid var(--line);}
+  .cart-total{display:flex; justify-content:space-between; font-weight:700; margin-bottom:16px; font-size:1.05rem;}
+  .cart-total span:last-child{color:var(--rose-deep); font-family:'Lalezar'; font-size:1.3rem;}
+
+  /* ---- search panel ---- */
+  .search-panel{
+    position:fixed; top:0; left:0; right:0; z-index:96; background:#fff; border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow); transform:translateY(-100%); transition:transform .3s cubic-bezier(.2,.9,.3,1);
+  }
+  .search-panel.show{transform:translateY(0);}
+  .search-panel-inner{max-width:760px; margin:0 auto; padding:26px 24px;}
+  .search-top{display:flex; align-items:center; gap:14px;}
+  .search-top input{
+    flex:1; padding:14px 20px; border-radius:99px; border:1.5px solid var(--line); font-family:inherit; font-size:1rem;
+    background:var(--bg);
+  }
+  .search-top input:focus{outline:none; border-color:var(--rose);}
+  .search-results{margin-top:18px; max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;}
+  .sr-item{
+    display:flex; align-items:center; gap:14px; padding:10px; border-radius:14px; transition:background .2s; cursor:pointer;
+  }
+  .sr-item:hover{background:var(--bg);}
+  .sr-img{width:52px; height:52px; border-radius:12px; background:linear-gradient(135deg, var(--blush), var(--bg)); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;}
+  .sr-info{flex:1;}
+  .sr-name{font-weight:700; font-size:.92rem;}
+  .sr-cat{font-size:.75rem; color:#8a6a78;}
+  .sr-price{font-family:'Lalezar'; color:var(--rose-deep); font-size:1rem;}
+  html.lang-en .sr-price{font-family:'Poppins'; font-weight:700;}
+  .sr-empty{text-align:center; color:#8a6a78; padding:30px 10px; font-size:.9rem;}
+
+  /* ---- wishlist heart on product cards ---- */
+  .fav-btn{
+    position:absolute; top:14px; left:14px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.85);
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem; transition:transform .2s, background .2s; z-index:2;
+  }
+  html.lang-en .fav-btn{left:auto; right:14px;}
+  .fav-btn:hover{transform:scale(1.12);}
+  .fav-btn.active{background:var(--rose-deep); color:#fff;}
+
+  /* ---- contact/menu drawer ---- */
+  .menu-links{display:flex; flex-direction:column; gap:4px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:18px;}
+  .menu-links a{padding:11px 6px; font-weight:600; border-radius:10px; transition:background .2s;}
+  .menu-links a:hover{background:var(--bg); color:var(--rose);}
+  .contact-block{margin-bottom:24px;}
+  .contact-block h4{color:var(--rose-deep); font-size:1rem; margin-bottom:12px;}
+  .contact-row{
+    display:flex; align-items:center; gap:12px; padding:12px 10px; border-radius:14px; background:var(--bg);
+    margin-bottom:8px; transition:background .2s;
+  }
+  a.contact-row:hover{background:var(--blush);}
+  .whatsapp-row strong{color:#1fa855;}
+  .contact-icon{font-size:1.3rem; width:34px; text-align:center;}
+  .contact-row strong{display:block; font-size:.88rem;}
+  .contact-row small{color:#8a6a78; font-size:.82rem;}
+  .menu-email-form{display:flex; flex-direction:column; gap:10px;}
+  .menu-email-form input{
+    padding:13px 18px; border-radius:99px; border:1.5px solid var(--line); font-family:inherit; font-size:.88rem; background:var(--bg);
+  }
+  .menu-email-form input:focus{outline:none; border-color:var(--rose);}
+
+  /* ---- checkout form ---- */
+  .order-summary{
+    background:var(--bg); border-radius:16px; padding:16px; margin-bottom:20px;
+  }
+  .os-item{display:flex; justify-content:space-between; font-size:.86rem; padding:6px 0; color:#6b4c5b;}
+  .os-total{display:flex; justify-content:space-between; font-weight:700; padding-top:10px; margin-top:6px; border-top:1px solid var(--line); color:var(--rose-deep);}
+  .checkout-form{display:flex; flex-direction:column; gap:6px;}
+  .checkout-form label{font-size:.85rem; font-weight:700; color:var(--plum); margin-top:10px;}
+  .checkout-form input, .checkout-form textarea{
+    padding:12px 16px; border-radius:14px; border:1.5px solid var(--line); font-family:inherit; font-size:.9rem;
+    background:var(--card); resize:none;
+  }
+  .checkout-form input:focus, .checkout-form textarea:focus{outline:none; border-color:var(--rose);}
+
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--rose-deep); color:#fff;
+    padding:14px 26px; border-radius:99px; font-weight:600; font-size:.9rem; z-index:120; opacity:0; transition:all .3s; box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ---- ratings & stock ---- */
+  .p-rating{display:flex; align-items:center; gap:6px; margin-bottom:8px; font-size:.82rem;}
+  .p-rating .stars{color:var(--gold); letter-spacing:1px; font-size:.85rem;}
+  .p-rating .rcount{color:#9a7f8a;}
+  .stock-badge{display:inline-flex; align-items:center; gap:5px; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:99px; margin-bottom:10px;}
+  .stock-in{background:#e4f7ea; color:#1f8a4c;}
+  .stock-low{background:#fff2df; color:#b8710b;}
+  .stock-out{background:#fde5e5; color:#c4302b;}
+  .p-card.out .add-btn{opacity:.4; pointer-events:none;}
+  .p-card.out .p-image{filter:grayscale(.5); opacity:.7;}
+
+  /* ---- quick view button on card ---- */
+  .p-image{cursor:pointer;}
+  .qv-btn{
+    position:absolute; bottom:14px; left:50%; transform:translate(-50%,10px); background:#fff; color:var(--rose-deep);
+    font-size:.78rem; font-weight:700; padding:8px 18px; border-radius:99px; box-shadow:var(--shadow); opacity:0;
+    transition:opacity .25s, transform .25s; white-space:nowrap;
+  }
+  .p-card:hover .qv-btn{opacity:1; transform:translate(-50%,0);}
+
+  /* ---- toolbar: filters + sort ---- */
+  .products-toolbar{display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; margin-bottom:40px;}
+  .products-toolbar .filters{margin-bottom:0;}
+  .sort-wrap{display:flex; align-items:center; gap:8px;}
+  .sort-wrap label{font-size:.85rem; color:#7c5c6a; font-weight:600;}
+  .sort-select{
+    padding:10px 16px; border-radius:99px; border:1.5px solid var(--line); background:#fff; font-family:inherit;
+    font-size:.85rem; font-weight:600; color:var(--rose-deep); cursor:pointer;
+  }
+  .sort-select:focus{outline:none; border-color:var(--rose);}
+
+  /* ---- quick view modal ---- */
+  .qv-overlay{
+    position:fixed; inset:0; background:rgba(58,35,49,.55); backdrop-filter:blur(3px); z-index:110;
+    display:flex; align-items:center; justify-content:center; padding:20px;
+    opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .qv-overlay.show{opacity:1; pointer-events:auto;}
+  .qv-modal{
+    background:#fff; border-radius:26px; max-width:860px; width:100%; max-height:88vh; overflow-y:auto;
+    display:grid; grid-template-columns:1fr 1fr; box-shadow:0 30px 60px rgba(0,0,0,.3);
+    transform:scale(.94); transition:transform .3s;
+  }
+  .qv-overlay.show .qv-modal{transform:scale(1);}
+  .qv-close{
+    position:absolute; top:18px; inset-inline-end:18px; width:38px; height:38px; border-radius:50%; background:#fff;
+    box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; font-size:1.1rem; z-index:2; color:#8a6a78;
+  }
+  .qv-visual{
+    position:relative; background:linear-gradient(135deg, var(--blush), var(--bg)); display:flex; align-items:center;
+    justify-content:center; font-size:8rem; min-height:320px; border-radius:26px 0 0 26px;
+  }
+  html.lang-en .qv-visual{border-radius:0 26px 26px 0;}
+  .qv-info{padding:34px 30px;}
+  .qv-cat{font-size:.78rem; color:var(--gold); font-weight:700; letter-spacing:1px; text-transform:uppercase;}
+  .qv-name{font-family:'Lalezar'; font-size:1.7rem; color:var(--plum); margin:8px 0 10px;}
+  html.lang-en .qv-name{font-family:'Marcellus', serif;}
+  .qv-desc{color:#7c5c6a; font-size:.92rem; margin-bottom:16px;}
+  .qv-price{font-family:'Lalezar'; font-size:1.8rem; color:var(--rose-deep); margin-bottom:16px;}
+  html.lang-en .qv-price{font-family:'Poppins'; font-weight:800;}
+  .qv-price small{font-size:.9rem; color:#b98; text-decoration:line-through; margin-inline-start:8px; font-family:'Tajawal';}
+  .qv-qty-row{display:flex; align-items:center; gap:16px; margin-bottom:20px;}
+  .qv-stepper{display:flex; align-items:center; gap:0; border:1.5px solid var(--line); border-radius:99px; overflow:hidden;}
+  .qv-stepper button{width:38px; height:38px; background:var(--bg); font-size:1.1rem; color:var(--rose-deep);}
+  .qv-stepper span{width:40px; text-align:center; font-weight:700;}
+  .qv-actions{display:flex; gap:10px; margin-bottom:26px;}
+  .qv-actions .btn{flex:1; justify-content:center;}
+  .qv-related h4{font-size:.95rem; color:var(--rose-deep); margin-bottom:12px; border-top:1px solid var(--line); padding-top:18px;}
+  .qv-related-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .qv-related-item{cursor:pointer; text-align:center; padding:10px 6px; border-radius:14px; border:1px solid var(--line); transition:background .2s;}
+  .qv-related-item:hover{background:var(--bg);}
+  .qv-related-item .icon{font-size:1.6rem; margin-bottom:4px;}
+  .qv-related-item .name{font-size:.72rem; font-weight:600; color:var(--plum); line-height:1.3;}
+  .qv-related-item .price{font-size:.72rem; color:var(--rose-deep); font-weight:700;}
+
+  /* ---- recently viewed ---- */
+  .rv-section{padding:50px 24px 10px;}
+  .rv-track{display:flex; gap:18px; overflow-x:auto; max-width:1180px; margin:0 auto; padding-bottom:10px;}
+  .rv-card{
+    flex:0 0 160px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; text-align:center;
+    cursor:pointer; transition:transform .25s, box-shadow .25s;
+  }
+  .rv-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .rv-card .icon{font-size:2.2rem; margin-bottom:8px;}
+  .rv-card .name{font-size:.78rem; font-weight:700; color:var(--plum); margin-bottom:4px; min-height:32px;}
+  .rv-card .price{font-size:.85rem; color:var(--rose-deep); font-family:'Lalezar';}
+  html.lang-en .rv-card .price{font-family:'Poppins'; font-weight:700;}
+
+  /* ---- shipping progress bar ---- */
+  .ship-progress{padding:0 22px 16px;}
+  .ship-msg{font-size:.8rem; color:#7c5c6a; margin-bottom:8px; text-align:center;}
+  .ship-msg strong{color:var(--rose-deep);}
+  .ship-bar{height:8px; border-radius:99px; background:var(--bg); overflow:hidden;}
+  .ship-bar-fill{height:100%; background:linear-gradient(90deg, var(--gold), var(--rose)); border-radius:99px; transition:width .4s;}
+
+  /* ---- coupon box ---- */
+  .coupon-box{display:flex; gap:8px; margin-bottom:16px;}
+  .coupon-box input{
+    flex:1; padding:12px 16px; border-radius:99px; border:1.5px solid var(--line); font-family:inherit; font-size:.85rem;
+  }
+  .coupon-box input:focus{outline:none; border-color:var(--rose);}
+  .coupon-apply{
+    padding:0 20px; border-radius:99px; background:var(--plum); color:#fff; font-weight:700; font-size:.82rem; white-space:nowrap;
+  }
+  .coupon-apply:hover{background:var(--rose-deep);}
+  .coupon-msg{font-size:.78rem; margin-bottom:14px; min-height:16px;}
+  .coupon-msg.ok{color:#1f8a4c;}
+  .coupon-msg.err{color:#c4302b;}
+  .cart-subtotal-row{display:flex; justify-content:space-between; font-size:.88rem; color:#7c5c6a; margin-bottom:8px;}
+  .cart-discount-row{display:flex; justify-content:space-between; font-size:.88rem; color:#1f8a4c; margin-bottom:8px;}
+
+  /* ---- trust badges strip ---- */
+  .trust-strip{display:flex; justify-content:center; gap:40px; flex-wrap:wrap; max-width:1180px; margin:0 auto; padding:36px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .trust-item{display:flex; align-items:center; gap:10px; font-size:.85rem; font-weight:600; color:#6b4c5b;}
+  .trust-item .ic{font-size:1.6rem;}
+
+  /* ---- flash sale / deal of the day ---- */
+  .deal-badge{background:#e5482a !important;}
+  .flash-section{
+    background:linear-gradient(135deg, var(--plum), #4a2c40 70%); padding:56px 24px; margin:20px 0;
+  }
+  .flash-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; max-width:1180px; margin:0 auto 30px;}
+  .flash-title-wrap .eyebrow{color:var(--gold); font-weight:700; letter-spacing:2px; font-size:.8rem; text-transform:uppercase;}
+  .flash-title-wrap h2{color:#fff; font-size:2rem; margin-top:8px; display:flex; align-items:center; gap:10px;}
+  .flash-timer{display:flex; gap:10px;}
+  .flash-timer .t-box{
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:10px 14px; text-align:center; min-width:60px;
+  }
+  .flash-timer .t-box strong{display:block; font-family:'Lalezar'; font-size:1.5rem; color:#fff;}
+  html.lang-en .flash-timer .t-box strong{font-family:'Marcellus', serif;}
+  .flash-timer .t-box span{font-size:.68rem; color:#e8c9d8;}
+  .flash-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; max-width:1180px; margin:0 auto;}
+  .flash-card{
+    background:#fffbfc; border-radius:20px; padding:18px; display:flex; gap:16px; align-items:center; box-shadow:var(--shadow);
+  }
+  .flash-card .fc-image{
+    width:96px; height:96px; border-radius:16px; background:linear-gradient(135deg, var(--blush), var(--bg));
+    display:flex; align-items:center; justify-content:center; font-size:2.6rem; flex-shrink:0; cursor:pointer; position:relative;
+  }
+  .flash-card .fc-info{flex:1; min-width:0;}
+  .flash-card .fc-name{font-weight:700; font-size:1rem; margin-bottom:4px; color:var(--plum);}
+  .flash-card .fc-price{font-family:'Lalezar'; color:var(--rose-deep); font-size:1.2rem;}
+  html.lang-en .flash-card .fc-price{font-family:'Poppins'; font-weight:800;}
+  .flash-card .fc-price small{font-size:.78rem; color:#b98; text-decoration:line-through; margin-inline-start:6px; font-family:'Tajawal';}
+  .fc-progress-wrap{margin-top:8px;}
+  .fc-bar{height:6px; border-radius:99px; background:var(--bg); overflow:hidden; margin-top:4px;}
+  .fc-bar-fill{height:100%; background:linear-gradient(90deg, #e5482a, var(--rose)); border-radius:99px;}
+  .fc-claimed{font-size:.7rem; color:#a9899a;}
+  .flash-card .fc-add{
+    width:40px; height:40px; border-radius:50%; background:var(--rose-deep); color:#fff; font-size:1.1rem; flex-shrink:0;
+  }
+  .flash-card .fc-add:hover{background:var(--rose);}
+
+  /* ---- welcome / promo popup ---- */
+  .promo-popup-overlay{
+    position:fixed; inset:0; background:rgba(58,35,49,.6); backdrop-filter:blur(3px); z-index:150;
+    display:flex; align-items:center; justify-content:center; padding:20px;
+    opacity:0; pointer-events:none; transition:opacity .35s;
+  }
+  .promo-popup-overlay.show{opacity:1; pointer-events:auto;}
+  .promo-popup{
+    background:linear-gradient(160deg, #fff 0%, var(--blush) 140%); border-radius:26px; max-width:420px; width:100%;
+    padding:40px 32px; text-align:center; position:relative; box-shadow:0 30px 60px rgba(0,0,0,.3);
+    transform:scale(.9) translateY(10px); transition:transform .35s;
+  }
+  .promo-popup-overlay.show .promo-popup{transform:scale(1) translateY(0);}
+  .pp-close{
+    position:absolute; top:14px; inset-inline-end:14px; width:32px; height:32px; border-radius:50%; background:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1rem; color:#8a6a78; box-shadow:var(--shadow);
+  }
+  .pp-icon{font-size:2.6rem; margin-bottom:12px;}
+  .promo-popup h3{font-family:'Lalezar'; color:var(--rose-deep); font-size:1.6rem; margin-bottom:10px;}
+  html.lang-en .promo-popup h3{font-family:'Marcellus', serif;}
+  .promo-popup p{color:#6b4c5b; font-size:.9rem; margin-bottom:22px;}
+  .pp-code{
+    display:inline-flex; align-items:center; gap:10px; background:#fff; border:2px dashed var(--rose); border-radius:14px;
+    padding:12px 22px; font-family:'Lalezar'; font-size:1.3rem; color:var(--rose-deep); margin-bottom:22px; letter-spacing:2px;
+  }
+  html.lang-en .pp-code{font-family:'Poppins'; font-weight:800;}
+  .pp-code button{font-size:.75rem; background:var(--rose-deep); color:#fff; padding:6px 12px; border-radius:99px; font-family:'Tajawal';}
+  .promo-popup .btn{width:100%; justify-content:center;}
+  .pp-skip{margin-top:14px; font-size:.8rem; color:#a9899a; text-decoration:underline; cursor:pointer;}
+
+  /* ---- social proof toast ---- */
+  .sp-toast{
+    position:fixed; bottom:26px; inset-inline-start:26px; z-index:80; background:#fff; border-radius:16px;
+    box-shadow:var(--shadow); padding:14px 18px; display:flex; align-items:center; gap:12px; max-width:300px;
+    transform:translateY(20px); opacity:0; pointer-events:none; transition:all .4s;
+  }
+  .sp-toast.show{transform:translateY(0); opacity:1;}
+  .sp-toast .sp-icon{
+    width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--blush),var(--gold));
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0;
+  }
+  .sp-toast .sp-text{font-size:.78rem; color:var(--plum); line-height:1.5;}
+  .sp-toast .sp-text strong{color:var(--rose-deep);}
+  .sp-toast .sp-time{font-size:.68rem; color:#a9899a; margin-top:2px;}
+
+  /* ---- floating whatsapp ---- */
+  .wa-float{
+    position:fixed; bottom:26px; inset-inline-end:26px; z-index:80; width:58px; height:58px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center; font-size:1.7rem; color:#fff;
+    box-shadow:0 8px 24px rgba(37,211,102,.5);
+  }
+  .wa-float::before{
+    content:''; position:absolute; inset:0; border-radius:50%; background:#25D366; opacity:.5;
+    animation:wa-pulse 2s ease-out infinite;
+  }
+  @keyframes wa-pulse{ 0%{transform:scale(1); opacity:.5;} 100%{transform:scale(1.7); opacity:0;} }
+
+  @media (max-width:900px){
+    .qv-modal{grid-template-columns:1fr;}
+    .qv-visual{border-radius:26px 26px 0 0; min-height:220px; font-size:5.5rem;}
+    html.lang-en .qv-visual{border-radius:26px 26px 0 0;}
+    .products-toolbar{flex-direction:column;}
+    .nav-links{display:none;}
+    .hero{grid-template-columns:1fr; text-align:center; padding-top:50px;}
+    .hero p{margin-inline:auto;}
+    .hero-ctas{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .hero-visual{height:320px; margin-top:20px;}
+    .cats, .products, .testis{grid-template-columns:1fr;}
+    .f-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  /* ---- phones ---- */
+  @media (max-width:600px){
+    .wrap{padding:0 16px;}
+    .announce{font-size:.72rem; padding:8px 10px; line-height:1.5;}
+    .nav-inner{padding:10px 12px;}
+    .logo{font-size:1.5rem; gap:4px;}
+    .nav-links{gap:20px;}
+    .nav-actions{gap:6px;}
+    .icon-btn{width:36px; height:36px; font-size:1rem;}
+    .lang-btn{padding:0 10px; font-size:.72rem;}
+    .cart-count{width:16px; height:16px; font-size:.6rem; top:-4px;}
+    .burger{font-size:1.2rem;}
+
+    .hero{padding:36px 16px 36px; gap:18px;}
+    .hero-eyebrow{font-size:.72rem; padding:6px 12px; margin-bottom:16px;}
+    .hero h1{font-size:2rem; line-height:1.2;}
+    .hero p{font-size:.92rem; margin:16px 0 20px; max-width:100%;}
+    .hero-ctas{gap:10px;}
+    .btn{padding:12px 20px; font-size:.88rem;}
+    .hero-stats{gap:18px; margin-top:26px; flex-wrap:wrap;}
+    .hero-stats div strong{font-size:1.25rem;}
+    .hero-stats div span{font-size:.72rem;}
+    .hero-visual{height:230px; margin-top:6px;}
+    .seal-ring{width:200px; height:200px;}
+    .bottle{width:92px; height:175px; border-radius:16px 16px 46px 46px;}
+    .bottle::before{width:28px; height:22px; margin-top:-22px;}
+    .bottle::after{width:40px; height:10px;}
+    .bottle-label{font-size:.8rem; padding:4px 10px; margin-bottom:18px;}
+    .float-chip{font-size:.62rem; padding:6px 10px; gap:4px;}
+    .chip1{top:0;}
+    .chip2{bottom:14px;}
+
+    .section{padding:44px 16px;}
+    .section-head{margin-bottom:32px;}
+    .section-head h2{font-size:1.6rem;}
+    .section-head p{font-size:.86rem;}
+    .cat-card{padding:26px 16px; border-radius:18px;}
+    .cat-ring{width:70px; height:70px; font-size:1.7rem; margin-bottom:14px;}
+    .cat-card h3{font-size:1.2rem;}
+
+    .products-toolbar{gap:14px; margin-bottom:28px;}
+    .filters{width:100%; flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; -webkit-overflow-scrolling:touch; padding-bottom:6px; scrollbar-width:none;}
+    .filters::-webkit-scrollbar{display:none;}
+    .filter-btn{flex-shrink:0; padding:9px 18px; font-size:.85rem;}
+    .sort-wrap{width:100%; justify-content:space-between;}
+    .sort-select{flex:1; min-width:0;}
+
+    .p-image{height:170px; font-size:2.6rem;}
+    .p-body{padding:16px;}
+    .p-name{font-size:1.05rem;}
+    .qv-btn{font-size:.7rem; padding:7px 14px;}
+
+    .promo{padding:40px 16px; margin:16px 0;}
+    .promo h2{font-size:1.5rem;}
+    .promo p{font-size:.88rem;}
+
+    .newsletter{padding:30px 18px; border-radius:20px;}
+    .newsletter h2{font-size:1.5rem;}
+    .n-form{flex-direction:column;}
+    .n-form input{width:100%;}
+    .n-form button{width:100%; justify-content:center;}
+
+    .f-grid{grid-template-columns:1fr; gap:28px; text-align:center;}
+    .f-social{justify-content:center;}
+    footer{padding:40px 16px 20px;}
+
+    .drawer{width:100%; max-width:100vw;}
+    .drawer-head{padding:16px 18px;}
+    .drawer-body{padding:14px 18px;}
+    .drawer-foot{padding:16px 18px;}
+    .coupon-box input{padding:11px 14px; font-size:.8rem;}
+    .coupon-apply{padding:0 14px; font-size:.76rem;}
+
+    .qv-modal{max-height:92vh;}
+    .qv-visual{font-size:4.2rem; min-height:170px;}
+    .qv-info{padding:22px 18px;}
+    .qv-name{font-size:1.3rem;}
+    .qv-price{font-size:1.4rem;}
+    .qv-actions{flex-direction:column;}
+    .qv-related-grid{grid-template-columns:repeat(2,1fr);}
+
+    .rv-section{padding:36px 16px 6px;}
+    .rv-card{flex:0 0 128px; padding:12px;}
+
+    .trust-strip{gap:16px 22px; padding:24px 16px;}
+    .trust-item{font-size:.76rem; gap:7px;}
+    .trust-item .ic{font-size:1.3rem;}
+
+    .search-panel-inner{padding:18px 16px;}
+    .search-top input{padding:12px 16px; font-size:.9rem;}
+
+    .toast{width:calc(100% - 32px); text-align:center; padding:12px 18px; font-size:.82rem;}
+
+    .flash-section{padding:34px 16px;}
+    .flash-title-wrap h2{font-size:1.5rem;}
+    .flash-timer .t-box{padding:8px 10px; min-width:48px;}
+    .flash-timer .t-box strong{font-size:1.15rem;}
+    .flash-grid{grid-template-columns:1fr; gap:14px;}
+    .flash-card{padding:14px; gap:12px;}
+    .flash-card .fc-image{width:76px; height:76px; font-size:2.1rem;}
+    .flash-card .fc-name{font-size:.9rem;}
+    .flash-card .fc-price{font-size:1.05rem;}
+
+    .promo-popup{padding:30px 22px; border-radius:20px;}
+    .promo-popup h3{font-size:1.35rem;}
+    .pp-code{font-size:1.1rem; padding:10px 16px;}
+
+    .sp-toast{inset-inline-start:14px; bottom:90px; max-width:240px; padding:12px 14px;}
+    .wa-float{width:52px; height:52px; font-size:1.5rem; bottom:20px; inset-inline-end:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce" data-i18n="announce">✨ شحن مجاني لأي أوردر فوق 999 جنيه | استخدم كود LUREEM10 وخد خصم 10% على أول أوردر</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo">Lureem <span>●</span></div>
+    <nav class="nav-links">
+      <a href="javascript:void(0)" onclick="goTo('home')" data-i18n="nav_home">الرئيسية</a>
+      <a href="javascript:void(0)" onclick="goTo('categories')" data-i18n="nav_cats">الأقسام</a>
+      <a href="javascript:void(0)" onclick="goTo('products')" data-i18n="nav_products">المنتجات</a>
+      <a href="javascript:void(0)" onclick="goTo('reviews')" data-i18n="nav_reviews">آراء العملاء</a>
+      <a href="javascript:void(0)" onclick="goTo('footer')" data-i18n="nav_contact">تواصل معنا</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn lang-btn" id="langBtn" title="Language">EN</button>
+      <button class="icon-btn" id="searchBtn" title="بحث">🔍</button>
+      <button class="icon-btn" id="wishBtn" title="المفضلة">
+        🤍
+        <span class="cart-count" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" title="السلة">
+        🛍️
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn" id="menuBtn" title="القائمة والتواصل">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <div class="hero-eyebrow" data-i18n="hero_eyebrow">🌸 كوليكشن الموسم الجديد وصل</div>
+    <h1 data-i18n-html="hero_title">جمالك يبدأ<br>بلمسة <em>وردية</em></h1>
+    <p data-i18n="hero_desc">اكسسوارات مختارة بعناية، برفيومات فرنسية أصلية، ومنتجات سكين كير معتمدة — كل اللي محتاجاه عشان تطلعي بأحلى شكل، في مكان واحد.</p>
+    <div class="hero-ctas">
+      <a href="javascript:void(0)" onclick="goTo('products')" class="btn btn-primary" data-i18n="hero_cta1">تسوقي دلوقتي 🛍️</a>
+      <a href="javascript:void(0)" onclick="goTo('categories')" class="btn btn-outline" data-i18n="hero_cta2">استكشفي الأقسام</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>+12K</strong><span data-i18n="stat1">عميلة سعيدة</span></div>
+      <div><strong>350+</strong><span data-i18n="stat2">منتج أصلي</span></div>
+      <div><strong>4.9★</strong><span data-i18n="stat3">تقييم العملاء</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="seal-ring"></div>
+    <div class="bottle"><div class="bottle-label">LUREEM</div></div>
+    <div class="float-chip chip1" data-i18n="chip1">💧 100% أصلي</div>
+    <div class="float-chip chip2" data-i18n="chip2">🚚 توصيل خلال 48 ساعة</div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-head">
+    <div class="eyebrow" data-i18n="cat_eyebrow">تسوقي حسب القسم</div>
+    <h2 data-i18n="cat_title">كل حاجة بتحتاجيها</h2>
+    <p data-i18n="cat_desc">من الإكسسوار اللي بيكمل الإطلالة، للبرفيوم اللي بيفضل يفتكرك بيه الكل، للروتين اللي بيعتني ببشرتك.</p>
+  </div>
+  <div class="cats">
+    <div class="cat-card">
+      <div class="cat-ring"><i>💍</i></div>
+      <h3 data-i18n="cat_accessories">اكسسوارات</h3>
+      <p data-i18n="cat_accessories_desc">خواتم، سلاسل، أقراط وشنط بتصميمات عصرية</p>
+      <a href="javascript:void(0)" class="cat-link" data-i18n="shop_now" onclick="filterCat('accessories')">تسوقي الآن ←</a>
+    </div>
+    <div class="cat-card">
+      <div class="cat-ring"><i>🌹</i></div>
+      <h3 data-i18n="cat_perfumes">برفيومات</h3>
+      <p data-i18n="cat_perfumes_desc">عطور فرنسية وشرقية أصلية بتدوم طول اليوم</p>
+      <a href="javascript:void(0)" class="cat-link" data-i18n="shop_now" onclick="filterCat('perfumes')">تسوقي الآن ←</a>
+    </div>
+    <div class="cat-card">
+      <div class="cat-ring"><i>🧴</i></div>
+      <h3 data-i18n="cat_skincare">سكين كير</h3>
+      <p data-i18n="cat_skincare_desc">منتجات معتمدة طبياً لكل أنواع البشرة</p>
+      <a href="javascript:void(0)" class="cat-link" data-i18n="shop_now" onclick="filterCat('skincare')">تسوقي الآن ←</a>
+    </div>
+  </div>
+</section>
+
+<section class="flash-section" id="flashSale">
+  <div class="flash-head">
+    <div class="flash-title-wrap">
+      <div class="eyebrow" data-i18n="flash_eyebrow">عرض محدود</div>
+      <h2>🔥 <span data-i18n="flash_title">عروض اليوم</span></h2>
+    </div>
+    <div class="flash-timer" id="flashTimer">
+      <div class="t-box"><strong id="ftH">00</strong><span data-i18n="flash_hours">ساعة</span></div>
+      <div class="t-box"><strong id="ftM">00</strong><span data-i18n="flash_mins">دقيقة</span></div>
+      <div class="t-box"><strong id="ftS">00</strong><span data-i18n="flash_secs">ثانية</span></div>
+    </div>
+  </div>
+  <div class="flash-grid" id="flashGrid"></div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-head">
+    <div class="eyebrow" data-i18n="best_eyebrow">الأكثر مبيعاً</div>
+    <h2 data-i18n="best_title">منتجاتنا المختارة</h2>
+    <p data-i18n="best_desc">كل قطعة اتختارت بعناية عشان تضمنلك جودة وإطلالة مميزة</p>
+  </div>
+
+  <div class="products-toolbar">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" data-i18n="filter_all" onclick="filterCat('all', this)">الكل</button>
+      <button class="filter-btn" data-filter="accessories" data-i18n="cat_accessories" onclick="filterCat('accessories', this)">اكسسوارات</button>
+      <button class="filter-btn" data-filter="perfumes" data-i18n="cat_perfumes" onclick="filterCat('perfumes', this)">برفيومات</button>
+      <button class="filter-btn" data-filter="skincare" data-i18n="cat_skincare" onclick="filterCat('skincare', this)">سكين كير</button>
+    </div>
+    <div class="sort-wrap">
+      <label data-i18n="sort_label">ترتيب حسب</label>
+      <select class="sort-select" id="sortSelect" onchange="onSortChange(this.value)">
+        <option value="default" data-i18n="sort_default">الأكثر تميزاً</option>
+        <option value="price_asc" data-i18n="sort_price_asc">السعر: من الأقل للأعلى</option>
+        <option value="price_desc" data-i18n="sort_price_desc">السعر: من الأعلى للأقل</option>
+        <option value="rating" data-i18n="sort_rating">الأعلى تقييماً</option>
+        <option value="newest" data-i18n="sort_newest">الأحدث</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="products" id="productsGrid"></div>
+</section>
+
+<section class="rv-section" id="recentlyViewedSection" style="display:none;">
+  <div class="section-head">
+    <div class="eyebrow" data-i18n="rv_eyebrow">تصفحتِ مؤخراً</div>
+    <h2 data-i18n="rv_title">استكملي اللي شفتيه</h2>
+  </div>
+  <div class="rv-track" id="rvTrack"></div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-item"><span class="ic">🚚</span><span data-i18n="trust_ship">توصيل لكل محافظات مصر</span></div>
+  <div class="trust-item"><span class="ic">🔒</span><span data-i18n="trust_secure">دفع آمن 100%</span></div>
+  <div class="trust-item"><span class="ic">↩️</span><span data-i18n="trust_return">استبدال خلال 14 يوم</span></div>
+  <div class="trust-item"><span class="ic">✅</span><span data-i18n="trust_authentic">منتجات أصلية مضمونة</span></div>
+</div>
+
+<div class="promo">
+  <div class="wrap">
+    <h2 data-i18n="promo_title">وفري 15% على أول أوردر ليكي</h2>
+    <p data-i18n="promo_desc">سجلي إيميلك في النشرة البريدية وخدي كود الخصم فوراً</p>
+    <a href="javascript:void(0)" onclick="goTo('newsletter')" class="btn btn-outline" data-i18n="promo_cta">اشتركي الآن</a>
+  </div>
+</div>
+
+<section class="section" id="reviews">
+  <div class="section-head">
+    <div class="eyebrow" data-i18n="rev_eyebrow">آراء العملاء</div>
+    <h2 data-i18n="rev_title">إيه رأي عميلاتنا فينا</h2>
+  </div>
+  <div class="testis">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text" data-i18n="rev1">"البرفيوم ثابت جداً وريحته بتفضل طول اليوم. هطلب تاني أكيد!"</p>
+      <div class="t-user"><div class="t-avatar">م</div> <span data-i18n="rev1_name">مريم أحمد</span></div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text" data-i18n="rev2">"سيروم فيتامين سي غيرلي بشرتي فعلاً خلال شهر بس. جودة عالية."</p>
+      <div class="t-user"><div class="t-avatar">س</div> <span data-i18n="rev2_name">سارة محمود</span></div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★☆</div>
+      <p class="t-text" data-i18n="rev3">"الشحن سريع والتغليف حلو جداً. الإكسسوارات أحلى من الصور!"</p>
+      <div class="t-user"><div class="t-avatar">ن</div> <span data-i18n="rev3_name">نور الهدى</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="newsletter">
+  <div class="newsletter">
+    <h2 data-i18n="news_title">خليكي أول من يعرف 💌</h2>
+    <p data-i18n="news_desc">اشتركي في النشرة البريدية وخدي عروض حصرية وكود خصم 15%</p>
+    <form class="n-form" onsubmit="subscribe(event)">
+      <input type="email" id="emailInput" data-i18n-ph="news_ph" placeholder="بريدك الإلكتروني" required>
+      <button type="submit" class="btn btn-primary" data-i18n="news_btn">اشتراك</button>
+    </form>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="f-grid">
+    <div>
+      <div class="f-logo">Lureem</div>
+      <p data-i18n="foot_about">وجهتك الأولى لكل ما يخص الجمال والأناقة — اكسسوارات، برفيومات، وسكين كير أصلي 100%.</p>
+      <div class="f-social">
+        <a href="javascript:void(0)">📷</a><a href="javascript:void(0)">📘</a><a href="javascript:void(0)">🎵</a><a href="javascript:void(0)">📌</a>
+      </div>
+    </div>
+    <div>
+      <h4 data-i18n="foot_links">روابط سريعة</h4>
+      <ul>
+        <li><a href="javascript:void(0)" onclick="goTo('home')" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="javascript:void(0)" onclick="goTo('products')" data-i18n="nav_products">المنتجات</a></li>
+        <li><a href="javascript:void(0)" onclick="goTo('categories')" data-i18n="nav_cats">الأقسام</a></li>
+        <li><a href="javascript:void(0)" onclick="goTo('reviews')" data-i18n="nav_reviews">آراء العملاء</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot_service">خدمة العملاء</h4>
+      <ul>
+        <li><a href="javascript:void(0)" data-i18n="foot_return">سياسة الاستبدال</a></li>
+        <li><a href="javascript:void(0)" data-i18n="foot_shipping">الشحن والتوصيل</a></li>
+        <li><a href="javascript:void(0)" data-i18n="foot_faq">الأسئلة الشائعة</a></li>
+        <li><a href="javascript:void(0)" data-i18n="foot_contact_us">تواصلي معنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot_contact">تواصلي معنا</h4>
+      <ul>
+        <li>📞 19XXX</li>
+        <li>✉️ hello@lureem-store.com</li>
+        <li data-i18n="foot_loc">📍 القاهرة، مصر</li>
+        <li data-i18n="foot_hours">🕐 يومياً 10ص - 10م</li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom" data-i18n="foot_copy">© 2026 لوريم. جميع الحقوق محفوظة.</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 data-i18n="cart_title">سلة المشتريات</h3>
+    <button class="close-btn" onclick="toggleCart(false)">✕</button>
+  </div>
+  <div class="ship-progress" id="shipProgressCart"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="coupon-box">
+      <input type="text" id="couponInput" data-i18n-ph="coupon_ph" placeholder="كود الخصم">
+      <button class="coupon-apply" onclick="applyCoupon()" data-i18n="coupon_apply">تطبيق</button>
+    </div>
+    <div class="coupon-msg" id="couponMsg"></div>
+    <div class="cart-subtotal-row" id="cartSubtotalRow"></div>
+    <div class="cart-discount-row" id="cartDiscountRow"></div>
+    <div class="cart-total"><span data-i18n="cart_total">الإجمالي</span><span id="cartTotal">0 ج.م</span></div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="openCheckoutForm()" data-i18n="cart_checkout">إتمام الشراء</button>
+  </div>
+</div>
+
+<!-- Search overlay -->
+<div class="overlay" id="searchOverlay" onclick="toggleSearch(false)"></div>
+<div class="search-panel" id="searchPanel">
+  <div class="search-panel-inner">
+    <div class="search-top">
+      <input type="text" id="searchInput" data-i18n-ph="search_ph" placeholder="ابحثي عن منتج..." oninput="doSearch()">
+      <button class="close-btn" onclick="toggleSearch(false)">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Wishlist drawer -->
+<div class="overlay" id="wishOverlay" onclick="toggleWish(false)"></div>
+<div class="drawer" id="wishDrawer">
+  <div class="drawer-head">
+    <h3 data-i18n="wish_title">المفضلة</h3>
+    <button class="close-btn" onclick="toggleWish(false)">✕</button>
+  </div>
+  <div class="drawer-body" id="wishBody"></div>
+</div>
+
+<!-- Contact / Info panel -->
+<div class="overlay" id="menuOverlay" onclick="toggleMenu(false)"></div>
+<div class="drawer" id="menuDrawer">
+  <div class="drawer-head">
+    <h3 data-i18n="menu_title">القائمة والتواصل</h3>
+    <button class="close-btn" onclick="toggleMenu(false)">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="menu-links">
+      <a href="javascript:void(0)" onclick="toggleMenu(false); goTo('home')" data-i18n="nav_home">الرئيسية</a>
+      <a href="javascript:void(0)" onclick="toggleMenu(false); goTo('categories')" data-i18n="nav_cats">الأقسام</a>
+      <a href="javascript:void(0)" onclick="toggleMenu(false); goTo('products')" data-i18n="nav_products">المنتجات</a>
+      <a href="javascript:void(0)" onclick="toggleMenu(false); goTo('reviews')" data-i18n="nav_reviews">آراء العملاء</a>
+    </div>
+    <div class="contact-block">
+      <h4 data-i18n="menu_contact_title">تواصلي معنا</h4>
+      <a class="contact-row whatsapp-row" href="https://wa.me/201234567890" target="_blank" rel="noopener">
+        <span class="contact-icon">🟢</span>
+        <span>
+          <strong data-i18n="menu_whatsapp">واتساب</strong>
+          <small>+20 123 456 7890</small>
+        </span>
+      </a>
+      <a class="contact-row" href="mailto:hello@lureem-store.com">
+        <span class="contact-icon">✉️</span>
+        <span>
+          <strong data-i18n="menu_email">راسلينا</strong>
+          <small>hello@lureem-store.com</small>
+        </span>
+      </a>
+      <div class="contact-row">
+        <span class="contact-icon">📍</span>
+        <span>
+          <strong data-i18n="menu_location">موقعنا</strong>
+          <small data-i18n="foot_loc">📍 القاهرة، مصر</small>
+        </span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">🕐</span>
+        <span>
+          <strong data-i18n="menu_hours">مواعيد العمل</strong>
+          <small data-i18n="foot_hours">🕐 يومياً 10ص - 10م</small>
+        </span>
+      </div>
+    </div>
+    <div class="contact-block">
+      <h4 data-i18n="menu_newsletter_title">اشتركي في نشرتنا</h4>
+      <form class="menu-email-form" onsubmit="subscribeFromMenu(event)">
+        <input type="email" id="menuEmailInput" data-i18n-ph="news_ph" placeholder="بريدك الإلكتروني" required>
+        <button type="submit" class="btn btn-primary" data-i18n="news_btn">اشتراك</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout details drawer -->
+<div class="overlay" id="checkoutOverlay" onclick="toggleCheckout(false)"></div>
+<div class="drawer" id="checkoutDrawer">
+  <div class="drawer-head">
+    <h3 data-i18n="checkout_title">بيانات الطلب</h3>
+    <button class="close-btn" onclick="toggleCheckout(false)">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="order-summary" id="orderSummary"></div>
+    <form id="checkoutForm" class="checkout-form" onsubmit="submitOrder(event)">
+      <label data-i18n="field_name">الاسم بالكامل</label>
+      <input type="text" id="custName" required>
+
+      <label data-i18n="field_phone">رقم الموبايل</label>
+      <input type="tel" id="custPhone" required>
+
+      <label data-i18n="field_address">العنوان بالتفصيل</label>
+      <textarea id="custAddress" rows="3" required></textarea>
+
+      <label data-i18n="field_notes">ملاحظات (اختياري)</label>
+      <textarea id="custNotes" rows="2"></textarea>
+
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:6px;" data-i18n="confirm_order_btn">تأكيد الطلب</button>
+    </form>
+  </div>
+</div>
+
+<!-- Quick View modal -->
+<div class="qv-overlay" id="qvOverlay" onclick="closeQuickViewOnBg(event)">
+  <div class="qv-modal">
+    <button class="qv-close" onclick="closeQuickView()">✕</button>
+    <div class="qv-visual" id="qvVisual"></div>
+    <div class="qv-info" id="qvInfo"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Welcome / promo popup -->
+<div class="promo-popup-overlay" id="promoPopupOverlay">
+  <div class="promo-popup">
+    <button class="pp-close" onclick="closePromoPopup()">✕</button>
+    <div class="pp-icon">🌸</div>
+    <h3 data-i18n="pp_title">أهلاً بيكي في لوريم!</h3>
+    <p data-i18n="pp_desc">خصم خاص على أول أوردر ليكي — استخدمي الكود دلوقتي واستمتعي بتسوق أحلى</p>
+    <div class="pp-code">
+      <span>LUREEM10</span>
+      <button onclick="copyPromoCode()" data-i18n="pp_copy">نسخ</button>
+    </div>
+    <button class="btn btn-primary" onclick="closePromoPopup(); goTo('products');" data-i18n="pp_cta">تسوقي دلوقتي 🛍️</button>
+    <div class="pp-skip" onclick="closePromoPopup()" data-i18n="pp_skip">لأ شكراً</div>
+  </div>
+</div>
+
+<!-- Social proof toast -->
+<div class="sp-toast" id="spToast"></div>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/201234567890" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+
+<script>
+const T = {
+  ar: {
+    announce: "✨ شحن مجاني لأي أوردر فوق 999 جنيه | استخدم كود LUREEM10 وخد خصم 10% على أول أوردر",
+    nav_home:"الرئيسية", nav_cats:"الأقسام", nav_products:"المنتجات", nav_reviews:"آراء العملاء", nav_contact:"تواصل معنا",
+    hero_eyebrow:"🌸 كوليكشن الموسم الجديد وصل",
+    hero_title:"جمالك يبدأ<br>بلمسة <em>وردية</em>",
+    hero_desc:"اكسسوارات مختارة بعناية، برفيومات فرنسية أصلية، ومنتجات سكين كير معتمدة — كل اللي محتاجاه عشان تطلعي بأحلى شكل، في مكان واحد.",
+    hero_cta1:"تسوقي دلوقتي 🛍️", hero_cta2:"استكشفي الأقسام",
+    stat1:"عميلة سعيدة", stat2:"منتج أصلي", stat3:"تقييم العملاء",
+    chip1:"💧 100% أصلي", chip2:"🚚 توصيل خلال 48 ساعة",
+    cat_eyebrow:"تسوقي حسب القسم", cat_title:"كل حاجة بتحتاجيها",
+    cat_desc:"من الإكسسوار اللي بيكمل الإطلالة، للبرفيوم اللي بيفضل يفتكرك بيه الكل، للروتين اللي بيعتني ببشرتك.",
+    cat_accessories:"اكسسوارات", cat_accessories_desc:"خواتم، سلاسل، أقراط وشنط بتصميمات عصرية",
+    cat_perfumes:"برفيومات", cat_perfumes_desc:"عطور فرنسية وشرقية أصلية بتدوم طول اليوم",
+    cat_skincare:"سكين كير", cat_skincare_desc:"منتجات معتمدة طبياً لكل أنواع البشرة",
+    shop_now:"تسوقي الآن ←",
+    best_eyebrow:"الأكثر مبيعاً", best_title:"منتجاتنا المختارة", best_desc:"كل قطعة اتختارت بعناية عشان تضمنلك جودة وإطلالة مميزة",
+    filter_all:"الكل",
+    promo_title:"وفري 15% على أول أوردر ليكي", promo_desc:"سجلي إيميلك في النشرة البريدية وخدي كود الخصم فوراً", promo_cta:"اشتركي الآن",
+    rev_eyebrow:"آراء العملاء", rev_title:"إيه رأي عميلاتنا فينا",
+    rev1:'"البرفيوم ثابت جداً وريحته بتفضل طول اليوم. هطلب تاني أكيد!"', rev1_name:"مريم أحمد",
+    rev2:'"سيروم فيتامين سي غيرلي بشرتي فعلاً خلال شهر بس. جودة عالية."', rev2_name:"سارة محمود",
+    rev3:'"الشحن سريع والتغليف حلو جداً. الإكسسوارات أحلى من الصور!"', rev3_name:"نور الهدى",
+    news_title:"خليكي أول من يعرف 💌", news_desc:"اشتركي في النشرة البريدية وخدي عروض حصرية وكود خصم 15%", news_ph:"بريدك الإلكتروني", news_btn:"اشتراك",
+    foot_about:"وجهتك الأولى لكل ما يخص الجمال والأناقة — اكسسوارات، برفيومات، وسكين كير أصلي 100%.",
+    foot_links:"روابط سريعة", foot_service:"خدمة العملاء", foot_return:"سياسة الاستبدال", foot_shipping:"الشحن والتوصيل",
+    foot_faq:"الأسئلة الشائعة", foot_contact_us:"تواصلي معنا", foot_contact:"تواصلي معنا",
+    foot_loc:"📍 القاهرة، مصر", foot_hours:"🕐 يومياً 10ص - 10م", foot_copy:"© 2026 لوريم. جميع الحقوق محفوظة.",
+    cart_title:"سلة المشتريات", cart_total:"الإجمالي", cart_checkout:"إتمام الشراء",
+    empty_cart:"🛍️<br>سلتك فاضية دلوقتي<br>ابدأي التسوق!",
+    toast_added: (n)=>`تمت إضافة "${n}" إلى السلة 🛍️`,
+    toast_empty:"السلة فاضية!", toast_order:"هيتم تحويلك للواتساب لتأكيد طلبك 🌸",
+    toast_sub:"تم الاشتراك بنجاح! كود الخصم: LUREEM15 🎉",
+    currency:"ج.م", title:"لوريم | اكسسوارات • برفيومات • سكين كير",
+    search_ph:"ابحثي عن منتج...", search_empty:"مفيش نتائج مطابقة", search_hint:"ابدئي بالكتابة عشان تشوفي المنتجات",
+    wish_title:"المفضلة", wish_empty:"🤍<br>لسه مفيش حاجة في المفضلة<br>دوسي على القلب في أي منتج!",
+    toast_wish_add:(n)=>`تمت إضافة "${n}" للمفضلة ❤️`, toast_wish_remove:(n)=>`تمت إزالة "${n}" من المفضلة`,
+    menu_title:"القائمة والتواصل", menu_contact_title:"تواصلي معنا", menu_whatsapp:"واتساب", menu_email:"راسلينا",
+    menu_location:"موقعنا", menu_hours:"مواعيد العمل", menu_newsletter_title:"اشتركي في نشرتنا",
+    order_msg_title:"🌸 طلب جديد من متجر لوريم",
+    checkout_title:"بيانات الطلب", field_name:"الاسم بالكامل", field_phone:"رقم الموبايل",
+    field_address:"العنوان بالتفصيل", field_notes:"ملاحظات (اختياري)", confirm_order_btn:"تأكيد الطلب",
+    quick_view:"عرض سريع 👁️", stock_in:"متوفر", stock_low:"كمية محدودة", stock_out:"نفذت الكمية",
+    sort_label:"ترتيب حسب", sort_default:"الأكثر تميزاً", sort_price_asc:"السعر: من الأقل للأعلى",
+    sort_price_desc:"السعر: من الأعلى للأقل", sort_rating:"الأعلى تقييماً", sort_newest:"الأحدث",
+    coupon_ph:"كود الخصم", coupon_apply:"تطبيق",
+    coupon_ok:(c)=>`تم تطبيق كود "${c}" بنجاح ✅`, coupon_err:"الكود غير صحيح ❌",
+    cart_subtotal:"المجموع الفرعي", cart_discount:"الخصم",
+    ship_msg:(r,cur)=>`أضيفي ${r} ${cur} كمان علشان تحصلي على شحن مجاني 🚚`,
+    ship_unlocked:"مبروك! حصلتِ على شحن مجاني",
+    rv_eyebrow:"تصفحتِ مؤخراً", rv_title:"استكملي اللي شفتيه",
+    trust_ship:"توصيل لكل محافظات مصر", trust_secure:"دفع آمن 100%", trust_return:"استبدال خلال 14 يوم", trust_authentic:"منتجات أصلية مضمونة",
+    reviews_word:"تقييم", qty_label:"الكمية", add_to_cart:"أضيفي للسلة 🛍️", wishlist_btn:"المفضلة",
+    related_title:"منتجات قد تعجبك",
+    stock_left:(n)=>`باقي ${n} قطع بس!`,
+    flash_eyebrow:"عرض محدود", flash_title:"عروض اليوم", deal_badge:"عرض اليوم",
+    flash_hours:"ساعة", flash_mins:"دقيقة", flash_secs:"ثانية",
+    flash_claimed:(pct)=>`اتباع منه ${pct}%`,
+    pp_title:"أهلاً بيكي في لوريم! 🌸", pp_desc:"خصم خاص على أول أوردر ليكي — استخدمي الكود دلوقتي واستمتعي بتسوق أحلى",
+    pp_copy:"نسخ", pp_copied:"تم نسخ الكود ✅", pp_cta:"تسوقي دلوقتي 🛍️", pp_skip:"لأ شكراً",
+    sp_text:(name,city,product)=>`${name} من ${city} اشترت "${product}"`,
+    sp_time:(m)=>`من ${m} دقايق`
+  },
+  en: {
+    announce: "✨ Free shipping on orders over 999 EGP | Use code LUREEM10 for 10% off your first order",
+    nav_home:"Home", nav_cats:"Categories", nav_products:"Shop", nav_reviews:"Reviews", nav_contact:"Contact",
+    hero_eyebrow:"🌸 New Season Collection Is Here",
+    hero_title:"Beauty Begins<br>With a <em>Rosy</em> Touch",
+    hero_desc:"Curated accessories, authentic French perfumes, and dermatologist-approved skincare — everything you need to look and feel your best, all in one place.",
+    hero_cta1:"Shop Now 🛍️", hero_cta2:"Explore Categories",
+    stat1:"Happy Customers", stat2:"Authentic Products", stat3:"Customer Rating",
+    chip1:"💧 100% Authentic", chip2:"🚚 Delivery within 48h",
+    cat_eyebrow:"Shop by Category", cat_title:"Everything You Need",
+    cat_desc:"From the accessory that completes your look, to the perfume everyone remembers you by, to the routine that cares for your skin.",
+    cat_accessories:"Accessories", cat_accessories_desc:"Rings, chains, earrings and bags in modern designs",
+    cat_perfumes:"Perfumes", cat_perfumes_desc:"Authentic French & Oriental scents that last all day",
+    cat_skincare:"Skincare", cat_skincare_desc:"Dermatologically approved products for every skin type",
+    shop_now:"Shop Now →",
+    best_eyebrow:"Best Sellers", best_title:"Our Curated Products", best_desc:"Every piece is handpicked to guarantee quality and a distinctive look",
+    filter_all:"All",
+    promo_title:"Save 15% on Your First Order", promo_desc:"Sign up for our newsletter and get your discount code instantly", promo_cta:"Subscribe Now",
+    rev_eyebrow:"Customer Reviews", rev_title:"What Our Customers Say",
+    rev1:'"The perfume lasts all day and the scent is amazing. Definitely ordering again!"', rev1_name:"Mariam Ahmed",
+    rev2:'"The Vitamin C serum genuinely transformed my skin in just a month. Great quality."', rev2_name:"Sara Mahmoud",
+    rev3:'"Fast shipping and beautiful packaging. The accessories look even better in person!"', rev3_name:"Nour Elhoda",
+    news_title:"Be the First to Know 💌", news_desc:"Subscribe to our newsletter for exclusive offers and a 15% discount code", news_ph:"Your email address", news_btn:"Subscribe",
+    foot_about:"Your go-to destination for beauty and elegance — 100% authentic accessories, perfumes, and skincare.",
+    foot_links:"Quick Links", foot_service:"Customer Service", foot_return:"Return Policy", foot_shipping:"Shipping & Delivery",
+    foot_faq:"FAQ", foot_contact_us:"Contact Us", foot_contact:"Get in Touch",
+    foot_loc:"📍 Cairo, Egypt", foot_hours:"🕐 Daily 10AM - 10PM", foot_copy:"© 2026 Lureem. All rights reserved.",
+    cart_title:"Shopping Cart", cart_total:"Total", cart_checkout:"Checkout",
+    empty_cart:"🛍️<br>Your cart is empty<br>Start shopping!",
+    toast_added: (n)=>`"${n}" added to your cart 🛍️`,
+    toast_empty:"Your cart is empty!", toast_order:"You'll be redirected to WhatsApp to confirm your order 🌸",
+    toast_sub:"Subscribed successfully! Discount code: LUREEM15 🎉",
+    currency:"EGP", title:"Lureem | Accessories • Perfumes • Skincare",
+    search_ph:"Search for a product...", search_empty:"No matching results", search_hint:"Start typing to see products",
+    wish_title:"Wishlist", wish_empty:"🤍<br>Your wishlist is empty<br>Tap the heart on any product!",
+    toast_wish_add:(n)=>`"${n}" added to your wishlist ❤️`, toast_wish_remove:(n)=>`"${n}" removed from your wishlist`,
+    menu_title:"Menu & Contact", menu_contact_title:"Get in Touch", menu_whatsapp:"WhatsApp", menu_email:"Email Us",
+    menu_location:"Location", menu_hours:"Working Hours", menu_newsletter_title:"Join Our Newsletter",
+    order_msg_title:"🌸 New order from Lureem",
+    checkout_title:"Order Details", field_name:"Full Name", field_phone:"Phone Number",
+    field_address:"Delivery Address", field_notes:"Notes (optional)", confirm_order_btn:"Confirm Order",
+    quick_view:"Quick View 👁️", stock_in:"In Stock", stock_low:"Low Stock", stock_out:"Out of Stock",
+    sort_label:"Sort by", sort_default:"Featured", sort_price_asc:"Price: Low to High",
+    sort_price_desc:"Price: High to Low", sort_rating:"Top Rated", sort_newest:"Newest",
+    coupon_ph:"Discount code", coupon_apply:"Apply",
+    coupon_ok:(c)=>`Code "${c}" applied successfully ✅`, coupon_err:"Invalid code ❌",
+    cart_subtotal:"Subtotal", cart_discount:"Discount",
+    ship_msg:(r,cur)=>`Add ${r} ${cur} more to unlock free shipping 🚚`,
+    ship_unlocked:"You've unlocked free shipping!",
+    rv_eyebrow:"Recently Viewed", rv_title:"Pick Up Where You Left Off",
+    trust_ship:"Delivery all over Egypt", trust_secure:"100% Secure Checkout", trust_return:"14-Day Easy Returns", trust_authentic:"Guaranteed Authentic Products",
+    reviews_word:"reviews", qty_label:"Quantity", add_to_cart:"Add to Cart 🛍️", wishlist_btn:"Wishlist",
+    related_title:"You Might Also Like",
+    stock_left:(n)=>`Only ${n} left!`,
+    flash_eyebrow:"Limited Time", flash_title:"Today's Deals", deal_badge:"Deal",
+    flash_hours:"Hrs", flash_mins:"Min", flash_secs:"Sec",
+    flash_claimed:(pct)=>`${pct}% claimed`,
+    pp_title:"Welcome to Lureem! 🌸", pp_desc:"A special discount on your first order — use the code now and enjoy shopping",
+    pp_copy:"Copy", pp_copied:"Code copied ✅", pp_cta:"Shop Now 🛍️", pp_skip:"No, thanks",
+    sp_text:(name,city,product)=>`${name} from ${city} just bought "${product}"`,
+    sp_time:(m)=>`${m} minutes ago`
+  }
+};
+
+const PRODUCTS = [
+  {id:1, cat:'accessories', name:{ar:'طقم خاتم وسلسلة ذهبي', en:'Gold Ring & Chain Set'}, desc:{ar:'تصميم أنيق مطلي بالذهب 18K', en:'Elegant design plated with 18K gold'}, price:450, old:600, icon:'💍', badge:{ar:'الأكثر مبيعاً', en:'Best Seller'}, rating:4.8, reviews:214, stock:'in', dateAdded:9},
+  {id:2, cat:'accessories', name:{ar:'أقراط لؤلؤ كلاسيك', en:'Classic Pearl Earrings'}, desc:{ar:'لؤلؤ صناعي فاخر مناسب لكل مناسبة', en:'Premium faux pearls, perfect for any occasion'}, price:280, icon:'👂', badge:null, rating:4.6, reviews:97, stock:'in', dateAdded:5},
+  {id:3, cat:'accessories', name:{ar:'شنطة يد جلد وردي', en:'Pink Leather Handbag'}, desc:{ar:'جلد إيكو فاخر بتصميم عصري', en:'Premium eco-leather with a modern design'}, price:890, old:1100, icon:'👜', badge:{ar:'خصم', en:'Sale'}, rating:4.7, reviews:156, stock:'low', stockCount:4, dateAdded:3},
+  {id:4, cat:'perfumes', name:{ar:'لوريم نوار EDP', en:'Lureem Noir EDP'}, desc:{ar:'عطر شرقي دافئ بروائح الورد والعنبر', en:'Warm oriental scent with rose and amber notes'}, price:1250, icon:'🌹', badge:{ar:'جديد', en:'New'}, rating:4.9, reviews:63, stock:'in', dateAdded:1, flashDeal:true, dealPrice:950},
+  {id:5, cat:'perfumes', name:{ar:'بلوسوم فرنش EDT', en:'Blossom French EDT'}, desc:{ar:'عطر فرنسي منعش بلمسة الياسمين', en:'Fresh French fragrance with a jasmine touch'}, price:980, icon:'🌸', badge:null, rating:4.5, reviews:88, stock:'in', dateAdded:7},
+  {id:6, cat:'perfumes', name:{ar:'مسك الليل EDP', en:'Midnight Musk EDP'}, desc:{ar:'عطر مسائي فاخر يدوم حتى 12 ساعة', en:'Luxurious evening scent, lasts up to 12 hours'}, price:1450, old:1700, icon:'🌙', badge:{ar:'الأكثر مبيعاً', en:'Best Seller'}, rating:4.9, reviews:301, stock:'in', dateAdded:8, flashDeal:true, dealPrice:1150},
+  {id:7, cat:'skincare', name:{ar:'سيروم فيتامين سي', en:'Vitamin C Serum'}, desc:{ar:'ينير البشرة ويقلل من التصبغات', en:'Brightens skin and reduces dark spots'}, price:320, icon:'🧴', badge:null, rating:4.4, reviews:142, stock:'low', stockCount:2, dateAdded:4},
+  {id:8, cat:'skincare', name:{ar:'كريم مرطب هيالورونيك', en:'Hyaluronic Moisturizer'}, desc:{ar:'ترطيب عميق لكل أنواع البشرة', en:'Deep hydration for all skin types'}, price:275, icon:'🫙', badge:{ar:'جديد', en:'New'}, rating:4.6, reviews:71, stock:'in', dateAdded:2},
+  {id:9, cat:'skincare', name:{ar:'ماسك الطين الوردي', en:'Pink Clay Mask'}, desc:{ar:'ينظف المسام ويهدئ البشرة الحساسة', en:'Cleans pores and soothes sensitive skin'}, price:190, old:240, icon:'🧖‍♀️', badge:{ar:'خصم', en:'Sale'}, rating:4.3, reviews:54, stock:'out', dateAdded:6},
+];
+
+const COUPONS = {
+  'LUREEM10': {type:'percent', value:10},
+  'LUREEM15': {type:'percent', value:15},
+  'WELCOME50': {type:'fixed', value:50}
+};
+const FREE_SHIPPING_THRESHOLD = 999;
+let appliedCoupon = null;
+let currentSort = 'default';
+let recentlyViewed = JSON.parse(localStorage.getItem('lureem_recent') || '[]');
+
+/* ---- Flash Sale ---- */
+let flashSaleActive = true;
+let flashSaleEndTime = Date.now() + (3 * 60 * 60 * 1000) + (24 * 60 * 1000); // ~3h24m from load, resets each visit
+
+function renderFlashDeals(){
+  const grid = document.getElementById('flashGrid');
+  if(!grid) return;
+  const deals = PRODUCTS.filter(p => p.flashDeal);
+  const claimedPct = {4:64, 6:41};
+  grid.innerHTML = deals.map(p => `
+    <div class="flash-card">
+      <div class="fc-image" onclick="openQuickView(${p.id})">${p.icon}</div>
+      <div class="fc-info">
+        <div class="fc-name">${p.name[currentLang]}</div>
+        <div class="fc-price">${p.dealPrice} ${t('currency')} <small>${p.price} ${t('currency')}</small></div>
+        <div class="fc-progress-wrap">
+          <div class="fc-claimed">${t('flash_claimed')(claimedPct[p.id] || 50)}</div>
+          <div class="fc-bar"><div class="fc-bar-fill" style="width:${claimedPct[p.id] || 50}%"></div></div>
+        </div>
+      </div>
+      <button class="fc-add" onclick="addToCart(${p.id})" ${p.stock === 'out' ? 'disabled' : ''}>+</button>
+    </div>
+  `).join('');
+}
+
+function updateFlashTimer(){
+  const hEl = document.getElementById('ftH'), mEl = document.getElementById('ftM'), sEl = document.getElementById('ftS');
+  if(!hEl) return;
+  let remaining = flashSaleEndTime - Date.now();
+  if(remaining <= 0){
+    flashSaleEndTime = Date.now() + (3 * 60 * 60 * 1000);
+    remaining = flashSaleEndTime - Date.now();
+    renderProducts();
+    renderFlashDeals();
+  }
+  const h = Math.floor(remaining / 3600000);
+  const m = Math.floor((remaining % 3600000) / 60000);
+  const s = Math.floor((remaining % 60000) / 1000);
+  hEl.textContent = String(h).padStart(2,'0');
+  mEl.textContent = String(m).padStart(2,'0');
+  sEl.textContent = String(s).padStart(2,'0');
+}
+setInterval(updateFlashTimer, 1000);
+
+/* ---- Welcome promo popup ---- */
+function closePromoPopup(){
+  document.getElementById('promoPopupOverlay').classList.remove('show');
+  localStorage.setItem('lureem_promo_shown', '1');
+}
+
+function copyPromoCode(){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText('LUREEM10').catch(()=>{});
+  }
+  showToast(t('pp_copied'));
+}
+
+function maybeShowPromoPopup(){
+  if(localStorage.getItem('lureem_promo_shown')) return;
+  setTimeout(() => {
+    if(!localStorage.getItem('lureem_promo_shown')){
+      document.getElementById('promoPopupOverlay').classList.add('show');
+    }
+  }, 4000);
+}
+document.addEventListener('mouseout', function exitIntentCheck(e){
+  if(!e.relatedTarget && e.clientY <= 0 && !localStorage.getItem('lureem_promo_shown')){
+    document.getElementById('promoPopupOverlay').classList.add('show');
+  }
+});
+
+/* ---- Social proof notifications ---- */
+const SP_NAMES = ['مريم', 'سارة', 'نور', 'ياسمين', 'هبة', 'ريم', 'دينا', 'آية'];
+const SP_NAMES_EN = ['Mariam', 'Sara', 'Nour', 'Yasmin', 'Heba', 'Reem', 'Dina', 'Aya'];
+const SP_CITIES = {ar:['القاهرة','الإسكندرية','الجيزة','المنصورة','طنطا','الزقازيق'], en:['Cairo','Alexandria','Giza','Mansoura','Tanta','Zagazig']};
+
+function showSocialProof(){
+  const toastEl = document.getElementById('spToast');
+  if(!toastEl) return;
+  const product = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+  const names = currentLang === 'ar' ? SP_NAMES : SP_NAMES_EN;
+  const name = names[Math.floor(Math.random() * names.length)];
+  const city = SP_CITIES[currentLang][Math.floor(Math.random() * SP_CITIES[currentLang].length)];
+  const minsAgo = Math.floor(Math.random() * 12) + 1;
+  toastEl.innerHTML = `
+    <div class="sp-icon">🛍️</div>
+    <div>
+      <div class="sp-text">${t('sp_text')(name, city, product.name[currentLang])}</div>
+      <div class="sp-time">${t('sp_time')(minsAgo)}</div>
+    </div>
+  `;
+  toastEl.classList.add('show');
+  setTimeout(() => toastEl.classList.remove('show'), 5000);
+}
+
+function startSocialProofLoop(){
+  setTimeout(showSocialProof, 6000);
+  setInterval(showSocialProof, 14000);
+}
+
+
+let cart = JSON.parse(localStorage.getItem('lureem_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('lureem_wishlist') || '[]');
+let currentFilter = 'all';
+let currentLang = localStorage.getItem('lureem_lang') || 'ar';
+
+function persistState(){
+  localStorage.setItem('lureem_cart', JSON.stringify(cart));
+  localStorage.setItem('lureem_wishlist', JSON.stringify(wishlist));
+  localStorage.setItem('lureem_recent', JSON.stringify(recentlyViewed));
+}
+
+function t(key){ return T[currentLang][key]; }
+
+function goTo(sectionId){
+  toggleCart(false);
+  toggleWish(false);
+  toggleSearch(false);
+  toggleMenu(false);
+  toggleCheckout(false);
+  const el = document.getElementById(sectionId);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function applyTranslations(){
+  document.getElementById('htmlRoot').lang = currentLang;
+  document.getElementById('htmlRoot').dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('htmlRoot').classList.toggle('lang-en', currentLang === 'en');
+  document.getElementById('pageTitle').textContent = t('title');
+  document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(T.ar[key] !== undefined) el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if(T.ar[key] !== undefined) el.innerHTML = t(key);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if(T.ar[key] !== undefined) el.placeholder = t(key);
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    const f = btn.getAttribute('data-filter');
+    btn.textContent = f === 'all' ? t('filter_all') : t('cat_' + f);
+  });
+
+  renderProducts();
+  updateCart();
+  renderWishlist();
+  renderRecentlyViewed();
+  renderFlashDeals();
+  if(qvCurrentId !== null && document.getElementById('qvOverlay').classList.contains('show')) renderQuickView();
+}
+
+function toggleLang(){
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('lureem_lang', currentLang);
+  applyTranslations();
+}
+document.getElementById('langBtn').addEventListener('click', toggleLang);
+
+function renderStars(rating){
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.5;
+  let s = '★★★★★'.slice(0, full);
+  if(half) s += '⯨';
+  s = s.padEnd(5, '☆');
+  return s;
+}
+
+function stockBadgeHtml(stock, count){
+  if(stock === 'out') return `<span class="stock-badge stock-out">⛔ ${t('stock_out')}</span>`;
+  if(stock === 'low') return `<span class="stock-badge stock-low">⚡ ${count ? t('stock_left')(count) : t('stock_low')}</span>`;
+  return `<span class="stock-badge stock-in">✓ ${t('stock_in')}</span>`;
+}
+
+function effectivePrice(p){
+  return (p.flashDeal && flashSaleActive) ? p.dealPrice : p.price;
+}
+
+function sortList(list){
+  const arr = [...list];
+  if(currentSort === 'price_asc') arr.sort((a,b) => a.price - b.price);
+  else if(currentSort === 'price_desc') arr.sort((a,b) => b.price - a.price);
+  else if(currentSort === 'rating') arr.sort((a,b) => b.rating - a.rating);
+  else if(currentSort === 'newest') arr.sort((a,b) => b.dateAdded - a.dateAdded);
+  return arr;
+}
+
+function renderProducts(){
+  const grid = document.getElementById('productsGrid');
+  let list = currentFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentFilter);
+  list = sortList(list);
+  grid.innerHTML = list.map(p => {
+    const onDeal = p.flashDeal && flashSaleActive;
+    const price = effectivePrice(p);
+    const wasPrice = onDeal ? p.price : p.old;
+    return `
+    <div class="p-card ${p.stock === 'out' ? 'out' : ''}">
+      <div class="p-image" onclick="openQuickView(${p.id})">
+        ${onDeal ? `<span class="p-badge deal-badge">🔥 ${t('deal_badge')}</span>` : (p.badge ? `<span class="p-badge">${p.badge[currentLang]}</span>` : '')}
+        <button class="fav-btn ${wishlist.includes(p.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishItem(${p.id})">${wishlist.includes(p.id) ? '❤️' : '🤍'}</button>
+        ${p.icon}
+        <span class="qv-btn" onclick="event.stopPropagation(); openQuickView(${p.id})">${t('quick_view')}</span>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">${t('cat_' + p.cat)}</div>
+        <div class="p-name">${p.name[currentLang]}</div>
+        <div class="p-rating"><span class="stars">${renderStars(p.rating)}</span><span class="rcount">${p.rating} (${p.reviews})</span></div>
+        <div class="p-desc">${p.desc[currentLang]}</div>
+        ${stockBadgeHtml(p.stock, p.stockCount)}
+        <div class="p-foot">
+          <div class="p-price">${price} ${t('currency')} ${wasPrice ? `<small>${wasPrice} ${t('currency')}</small>` : ''}</div>
+          <button class="add-btn" onclick="addToCart(${p.id})" ${p.stock === 'out' ? 'disabled' : ''}>+</button>
+        </div>
+      </div>
+    </div>
+  `;}).join('');
+}
+
+function onSortChange(val){
+  currentSort = val;
+  renderProducts();
+}
+
+function filterCat(cat, btn){
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      if(b.getAttribute('data-filter') === cat) b.classList.add('active');
+    });
+  }
+  renderProducts();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function addToCart(id, qty){
+  const product = PRODUCTS.find(p => p.id === id);
+  if(product.stock === 'out') return;
+  qty = qty || 1;
+  const priceNow = effectivePrice(product);
+  const existing = cart.find(i => i.id === id);
+  if(existing) existing.qty += qty;
+  else cart.push({...product, price:priceNow, qty});
+  updateCart();
+  persistState();
+  showToast(t('toast_added')(product.name[currentLang]));
+}
+
+function changeQty(id, delta){
+  const item = cart.find(i => i.id === id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCart();
+  persistState();
+}
+
+function calcSubtotal(){
+  return cart.reduce((s,i) => s + i.price * i.qty, 0);
+}
+
+function calcDiscount(subtotal){
+  if(!appliedCoupon) return 0;
+  const c = COUPONS[appliedCoupon];
+  if(!c) return 0;
+  return c.type === 'percent' ? Math.round(subtotal * c.value / 100) : Math.min(c.value, subtotal);
+}
+
+function updateCart(){
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const body = document.getElementById('drawerBody');
+  if(cart.length === 0){
+    body.innerHTML = `<div class="empty-cart">${t('empty_cart')}</div>`;
+  } else {
+    body.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="ci-img">${i.icon}</div>
+        <div class="ci-info">
+          <div class="ci-name">${i.name[currentLang]}</div>
+          <div class="ci-price">${i.price} ${t('currency')}</div>
+        </div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+          <span>${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  const subtotal = calcSubtotal();
+  const discount = calcDiscount(subtotal);
+  const total = Math.max(subtotal - discount, 0);
+  const subtotalRow = document.getElementById('cartSubtotalRow');
+  const discountRow = document.getElementById('cartDiscountRow');
+  if(cart.length === 0){
+    subtotalRow.style.display = 'none';
+    discountRow.style.display = 'none';
+  } else {
+    subtotalRow.style.display = 'flex';
+    subtotalRow.innerHTML = `<span>${t('cart_subtotal')}</span><span>${subtotal.toLocaleString()} ${t('currency')}</span>`;
+    if(discount > 0){
+      discountRow.style.display = 'flex';
+      discountRow.innerHTML = `<span>${t('cart_discount')}</span><span>-${discount.toLocaleString()} ${t('currency')}</span>`;
+    } else {
+      discountRow.style.display = 'none';
+    }
+  }
+  document.getElementById('cartTotal').textContent = total.toLocaleString() + ' ' + t('currency');
+  updateShipProgress(subtotal, 'shipProgressCart');
+}
+
+function updateShipProgress(subtotal, elId){
+  const wrap = document.getElementById(elId);
+  if(!wrap) return;
+  const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+  const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+  if(remaining <= 0){
+    wrap.innerHTML = `<div class="ship-msg">🎉 ${t('ship_unlocked')}</div><div class="ship-bar"><div class="ship-bar-fill" style="width:100%"></div></div>`;
+  } else {
+    wrap.innerHTML = `<div class="ship-msg">${t('ship_msg')(remaining, t('currency'))}</div><div class="ship-bar"><div class="ship-bar-fill" style="width:${pct}%"></div></div>`;
+  }
+}
+
+function applyCoupon(){
+  const input = document.getElementById('couponInput');
+  const code = input.value.trim().toUpperCase();
+  const msgEl = document.getElementById('couponMsg');
+  if(!code){ msgEl.textContent = ''; msgEl.className = 'coupon-msg'; return; }
+  if(COUPONS[code]){
+    appliedCoupon = code;
+    msgEl.textContent = t('coupon_ok')(code);
+    msgEl.className = 'coupon-msg ok';
+  } else {
+    appliedCoupon = null;
+    msgEl.textContent = t('coupon_err');
+    msgEl.className = 'coupon-msg err';
+  }
+  updateCart();
+}
+
+function toggleCart(show){
+  document.getElementById('drawer').classList.toggle('show', show);
+  document.getElementById('overlay').classList.toggle('show', show);
+}
+
+document.getElementById('cartBtn').addEventListener('click', () => toggleCart(true));
+
+/* ---- Wishlist ---- */
+function toggleWishItem(id){
+  const product = PRODUCTS.find(p => p.id === id);
+  const idx = wishlist.indexOf(id);
+  if(idx === -1){
+    wishlist.push(id);
+    showToast(t('toast_wish_add')(product.name[currentLang]));
+  } else {
+    wishlist.splice(idx, 1);
+    showToast(t('toast_wish_remove')(product.name[currentLang]));
+  }
+  renderProducts();
+  renderWishlist();
+  persistState();
+}
+
+function renderWishlist(){
+  document.getElementById('wishCount').textContent = wishlist.length;
+  const body = document.getElementById('wishBody');
+  const items = PRODUCTS.filter(p => wishlist.includes(p.id));
+  if(items.length === 0){
+    body.innerHTML = `<div class="empty-cart">${t('wish_empty')}</div>`;
+  } else {
+    body.innerHTML = items.map(p => `
+      <div class="cart-item">
+        <div class="ci-img">${p.icon}</div>
+        <div class="ci-info">
+          <div class="ci-name">${p.name[currentLang]}</div>
+          <div class="ci-price">${p.price} ${t('currency')}</div>
+        </div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="addToCart(${p.id})" title="+cart">🛍️</button>
+          <button class="qty-btn" onclick="toggleWishItem(${p.id})" title="remove">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleWish(show){
+  document.getElementById('wishDrawer').classList.toggle('show', show);
+  document.getElementById('wishOverlay').classList.toggle('show', show);
+  if(show) renderWishlist();
+}
+document.getElementById('wishBtn').addEventListener('click', () => toggleWish(true));
+
+/* ---- Search ---- */
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const results = document.getElementById('searchResults');
+  if(q === ''){
+    results.innerHTML = `<div class="sr-empty">${t('search_hint')}</div>`;
+    return;
+  }
+  const matches = PRODUCTS.filter(p =>
+    p.name[currentLang].toLowerCase().includes(q) ||
+    p.name.ar.toLowerCase().includes(q) ||
+    p.name.en.toLowerCase().includes(q) ||
+    t('cat_' + p.cat).toLowerCase().includes(q)
+  );
+  if(matches.length === 0){
+    results.innerHTML = `<div class="sr-empty">${t('search_empty')}</div>`;
+    return;
+  }
+  results.innerHTML = matches.map(p => `
+    <div class="sr-item" onclick="selectSearchResult(${p.id})">
+      <div class="sr-img">${p.icon}</div>
+      <div class="sr-info">
+        <div class="sr-name">${p.name[currentLang]}</div>
+        <div class="sr-cat">${t('cat_' + p.cat)}</div>
+      </div>
+      <div class="sr-price">${p.price} ${t('currency')}</div>
+    </div>
+  `).join('');
+}
+
+function selectSearchResult(id){
+  const product = PRODUCTS.find(p => p.id === id);
+  toggleSearch(false);
+  filterCat(product.cat);
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-filter') === product.cat);
+  });
+}
+
+/* ---- Quick View ---- */
+let qvCurrentId = null;
+let qvQty = 1;
+
+function openQuickView(id){
+  qvCurrentId = id;
+  qvQty = 1;
+  addToRecentlyViewed(id);
+  renderQuickView();
+  document.getElementById('qvOverlay').classList.add('show');
+}
+
+function closeQuickView(){
+  document.getElementById('qvOverlay').classList.remove('show');
+}
+
+function closeQuickViewOnBg(e){
+  if(e.target.id === 'qvOverlay') closeQuickView();
+}
+
+function changeQvQty(delta){
+  qvQty = Math.max(1, qvQty + delta);
+  const el = document.getElementById('qvQtyVal');
+  if(el) el.textContent = qvQty;
+}
+
+function addToCartFromQv(){
+  addToCart(qvCurrentId, qvQty);
+  closeQuickView();
+}
+
+function renderQuickView(){
+  const p = PRODUCTS.find(x => x.id === qvCurrentId);
+  if(!p) return;
+  const onDeal = p.flashDeal && flashSaleActive;
+  const price = effectivePrice(p);
+  const wasPrice = onDeal ? p.price : p.old;
+  document.getElementById('qvVisual').innerHTML = `${onDeal ? `<span class="p-badge deal-badge">🔥 ${t('deal_badge')}</span>` : (p.badge ? `<span class="p-badge">${p.badge[currentLang]}</span>` : '')}${p.icon}`;
+  const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 3);
+  document.getElementById('qvInfo').innerHTML = `
+    <div class="qv-cat">${t('cat_' + p.cat)}</div>
+    <div class="qv-name">${p.name[currentLang]}</div>
+    <div class="p-rating"><span class="stars">${renderStars(p.rating)}</span><span class="rcount">${p.rating} (${p.reviews} ${t('reviews_word')})</span></div>
+    <div class="qv-desc">${p.desc[currentLang]}</div>
+    ${stockBadgeHtml(p.stock, p.stockCount)}
+    <div class="qv-price">${price} ${t('currency')} ${wasPrice ? `<small>${wasPrice} ${t('currency')}</small>` : ''}</div>
+    <div class="qv-qty-row">
+      <span>${t('qty_label')}</span>
+      <div class="qv-stepper">
+        <button onclick="changeQvQty(-1)">-</button>
+        <span id="qvQtyVal">${qvQty}</span>
+        <button onclick="changeQvQty(1)">+</button>
+      </div>
+    </div>
+    <div class="qv-actions">
+      <button class="btn btn-primary" onclick="addToCartFromQv()" ${p.stock === 'out' ? 'disabled' : ''}>${t('add_to_cart')}</button>
+      <button class="btn btn-outline" onclick="toggleWishItem(${p.id}); renderQuickView();">${wishlist.includes(p.id) ? '❤️' : '🤍'} ${t('wishlist_btn')}</button>
+    </div>
+    ${related.length ? `
+    <div class="qv-related">
+      <h4>${t('related_title')}</h4>
+      <div class="qv-related-grid">
+        ${related.map(r => `
+          <div class="qv-related-item" onclick="openQuickView(${r.id})">
+            <div class="icon">${r.icon}</div>
+            <div class="name">${r.name[currentLang]}</div>
+            <div class="price">${r.price} ${t('currency')}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>` : ''}
+  `;
+}
+
+/* ---- Recently Viewed ---- */
+function addToRecentlyViewed(id){
+  recentlyViewed = recentlyViewed.filter(x => x !== id);
+  recentlyViewed.unshift(id);
+  recentlyViewed = recentlyViewed.slice(0, 8);
+  persistState();
+  renderRecentlyViewed();
+}
+
+function renderRecentlyViewed(){
+  const section = document.getElementById('recentlyViewedSection');
+  const track = document.getElementById('rvTrack');
+  if(!recentlyViewed.length){ section.style.display = 'none'; return; }
+  const items = recentlyViewed.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  if(!items.length){ section.style.display = 'none'; return; }
+  section.style.display = 'block';
+  track.innerHTML = items.map(p => `
+    <div class="rv-card" onclick="openQuickView(${p.id})">
+      <div class="icon">${p.icon}</div>
+      <div class="name">${p.name[currentLang]}</div>
+      <div class="price">${p.price} ${t('currency')}</div>
+    </div>
+  `).join('');
+}
+
+function toggleSearch(show){
+  document.getElementById('searchPanel').classList.toggle('show', show);
+  document.getElementById('searchOverlay').classList.toggle('show', show);
+  if(show){
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = `<div class="sr-empty">${t('search_hint')}</div>`;
+    setTimeout(() => document.getElementById('searchInput').focus(), 150);
+  }
+}
+document.getElementById('searchBtn').addEventListener('click', () => toggleSearch(true));
+
+/* ---- Menu / Contact ---- */
+function toggleMenu(show){
+  document.getElementById('menuDrawer').classList.toggle('show', show);
+  document.getElementById('menuOverlay').classList.toggle('show', show);
+}
+document.getElementById('menuBtn').addEventListener('click', () => toggleMenu(true));
+
+function subscribeFromMenu(e){
+  e.preventDefault();
+  showToast(t('toast_sub'));
+  e.target.reset();
+  toggleMenu(false);
+}
+
+const WHATSAPP_NUMBER = "201234567890";
+
+function openCheckoutForm(){
+  if(cart.length === 0){ showToast(t('toast_empty')); return; }
+  toggleCart(false);
+  const subtotal = calcSubtotal();
+  const discount = calcDiscount(subtotal);
+  const total = Math.max(subtotal - discount, 0);
+  const summary = document.getElementById('orderSummary');
+  summary.innerHTML = cart.map(i => `
+    <div class="os-item"><span>${i.name[currentLang]} × ${i.qty}</span><span>${i.price * i.qty} ${t('currency')}</span></div>
+  `).join('') + (discount > 0 ? `<div class="os-item"><span>${t('cart_discount')} (${appliedCoupon})</span><span>-${discount} ${t('currency')}</span></div>` : '')
+    + `<div class="os-total"><span>${t('cart_total')}</span><span>${total} ${t('currency')}</span></div>`;
+  toggleCheckout(true);
+}
+
+function toggleCheckout(show){
+  document.getElementById('checkoutDrawer').classList.toggle('show', show);
+  document.getElementById('checkoutOverlay').classList.toggle('show', show);
+}
+
+function submitOrder(e){
+  e.preventDefault();
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const notes = document.getElementById('custNotes').value.trim();
+
+  const subtotal = calcSubtotal();
+  const discount = calcDiscount(subtotal);
+  const total = Math.max(subtotal - discount, 0);
+  const lines = cart.map(i => `${i.name[currentLang]}  x${i.qty}  —  ${i.price * i.qty} ${t('currency')}`).join('\n');
+
+  const message =
+    `${t('order_msg_title')}\n\n` +
+    `${lines}\n\n` +
+    (discount > 0 ? `${t('cart_discount')} (${appliedCoupon}): -${discount} ${t('currency')}\n` : '') +
+    `${t('cart_total')}: ${total} ${t('currency')}\n\n` +
+    `${t('field_name')}: ${name}\n` +
+    `${t('field_phone')}: ${phone}\n` +
+    `${t('field_address')}: ${address}` +
+    (notes ? `\n${t('field_notes')}: ${notes}` : '');
+
+  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  showToast(t('toast_order'));
+  cart = [];
+  appliedCoupon = null;
+  document.getElementById('couponInput').value = '';
+  document.getElementById('couponMsg').textContent = '';
+  updateCart();
+  persistState();
+  toggleCheckout(false);
+  e.target.reset();
+  window.open(waUrl, '_blank');
+}
+
+function subscribe(e){
+  e.preventDefault();
+  showToast(t('toast_sub'));
+  e.target.reset();
+}
+
+let toastTimer;
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+applyTranslations();
+updateFlashTimer();
+maybeShowPromoPopup();
+startSocialProofLoop();
+</script>
+
+</body>
+</html>
